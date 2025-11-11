@@ -11,6 +11,8 @@ class TaskService {
   async getAllTasks(): Promise<Task[]> {
     try {
       const response = await fetch(`${this.baseUrl}/getall`);
+          console.log("response creating the task-------", response);
+
       if (!response.ok) {
         throw new Error(`Failed to fetch tasks: ${response.statusText}`);
       }
@@ -31,13 +33,17 @@ class TaskService {
   }
 
   async createTask(taskData: CreateTaskData): Promise<Task> {
-    const response = await fetch(`${this.baseUrl}/create`, {
+        console.log("response creating the task-------", this.baseUrl);
+
+    const response = await fetch(`http://localhost:4071/task/create`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify(taskData),
     });
+    console.log("response creating the task-------", response);
+    
     if (!response.ok) {
       throw new Error('Failed to create task');
     }

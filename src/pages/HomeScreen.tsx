@@ -5,10 +5,12 @@ import { TaskCard } from '../components/tasks/TaskCard';
 import { TaskForm } from '../components/tasks/TaskForm';
 import { useTasks } from '../hooks/useTasks';
 import { useTaskMutations } from '../hooks/useTaskMutations';
-import type { CreateTaskData, SortField, SortOrder, Task,  TaskFilters as TaskFiltersType } from '../types/task';
+import type { CreateTaskData, SortField, SortOrder, Task, TaskFilters as TaskFiltersType } from '../types/task';
 import { TaskFilters } from '../components/tasks/TaskFilter';
 import { Modal } from '../components/commons/Modal';
 import { Button } from '../components/commons/Buttons';
+import { toast, ToastContainer } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 export const HomePage: React.FC = () => {
   const [filters, setFilters] = useState<TaskFiltersType>({
@@ -40,8 +42,9 @@ export const HomePage: React.FC = () => {
     if (window.confirm('Are you sure you want to delete this task?')) {
       try {
         await deleteTask(taskId);
+        toast.success('Task deleted successfully!');
       } catch (error) {
-        alert('Failed to delete task');
+        toast.error('Failed to delete task');
       }
     }
   };
@@ -50,13 +53,15 @@ export const HomePage: React.FC = () => {
     try {
       if (editingTask) {
         await updateTask({ ...data, id: editingTask.id });
+        toast.success('Task updated successfully!');
       } else {
         await createTask(data);
+        toast.success('Task created successfully!');
       }
       setIsModalOpen(false);
       setEditingTask(null);
     } catch (error) {
-      alert(`Failed to ${editingTask ? 'update' : 'create'} task`);
+      toast.error(`Failed to ${editingTask ? 'update' : 'create'} task`);
     }
   };
 
@@ -138,6 +143,20 @@ export const HomePage: React.FC = () => {
             isLoading={isCreating || isUpdating}
           />
         </Modal>
+
+        {/* Toast Container */}
+        <ToastContainer
+          position="top-right"
+          autoClose={3000}
+          hideProgressBar={false}
+          newestOnTop={false}
+          closeOnClick
+          rtl={false}
+          pauseOnFocusLoss
+          draggable
+          pauseOnHover
+          theme="light"
+        />
       </main>
     </div>
   );
