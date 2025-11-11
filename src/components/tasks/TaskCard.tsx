@@ -66,7 +66,7 @@ export const TaskCard: React.FC<TaskCardProps> = ({ task, onEdit, onDelete }) =>
         <Button
           variant="danger"
           size="sm"
-          onClick={() => onDelete(task.id)}
+          onClick={() => onDelete(task._id)}
         >
           Delete
         </Button>

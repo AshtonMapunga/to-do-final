@@ -2,21 +2,22 @@ import type { CreateTaskData, Task, UpdateTaskData } from '../types/task';
 import { API_BASE_URL } from '../utils/constants';
 
 class TaskService {
-  private baseUrl: string;
 
-  constructor() {
-    this.baseUrl = `${API_BASE_URL}/task`;
-  }
 
   async getAllTasks(): Promise<Task[]> {
     try {
-      const response = await fetch(`${this.baseUrl}/getall`);
+      const response = await fetch(`${API_BASE_URL}/getall`);
           console.log("response creating the task-------", response);
+     
+
+
 
       if (!response.ok) {
         throw new Error(`Failed to fetch tasks: ${response.statusText}`);
       }
       const tasks = await response.json();
+                console.log("response  the task-------", tasks);
+
       return Array.isArray(tasks) ? tasks : [];
     } catch (error) {
       console.error('Error fetching tasks:', error);
@@ -25,7 +26,7 @@ class TaskService {
   }
 
   async getTaskById(id: string): Promise<Task> {
-    const response = await fetch(`${this.baseUrl}/get/${id}`);
+    const response = await fetch(`${API_BASE_URL}/get/${id}`);
     if (!response.ok) {
       throw new Error('Failed to fetch task');
     }
@@ -33,9 +34,8 @@ class TaskService {
   }
 
   async createTask(taskData: CreateTaskData): Promise<Task> {
-        console.log("response creating the task-------", this.baseUrl);
 
-    const response = await fetch(`http://localhost:4071/task/create`, {
+    const response = await fetch(`${API_BASE_URL}/create`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
@@ -51,7 +51,7 @@ class TaskService {
   }
 
   async updateTask(taskData: UpdateTaskData): Promise<Task> {
-    const response = await fetch(`${this.baseUrl}/update/${taskData.id}`, {
+    const response = await fetch(`${API_BASE_URL}/update/${taskData.id}`, {
       method: 'PUT',
       headers: {
         'Content-Type': 'application/json',
@@ -65,7 +65,7 @@ class TaskService {
   }
 
   async deleteTask(id: string): Promise<void> {
-    const response = await fetch(`${this.baseUrl}/delete/${id}`, {
+    const response = await fetch(`${API_BASE_URL}/delete/${id}`, {
       method: 'DELETE',
     });
     if (!response.ok) {

@@ -2,7 +2,7 @@ export type TaskStatus = 'Todo' | 'Doing' | 'Done';
 export type TaskPriority = 'Low' | 'Medium' | 'High';
 
 export interface Task {
-  id: string;
+  _id: string;
   title: string;
   status: TaskStatus;
   assignee: string;

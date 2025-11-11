@@ -52,7 +52,7 @@ export const HomePage: React.FC = () => {
   const handleSubmitTask = async (data: CreateTaskData) => {
     try {
       if (editingTask) {
-        await updateTask({ ...data, id: editingTask.id });
+        await updateTask({ ...data, id: editingTask._id });
         toast.success('Task updated successfully!');
       } else {
         await createTask(data);
@@ -122,7 +122,7 @@ export const HomePage: React.FC = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {tasks.map(task => (
               <TaskCard
-                key={task.id}
+                key={task._id}
                 task={task}
                 onEdit={handleEditTask}
                 onDelete={handleDeleteTask}

@@ -54,7 +54,7 @@ export const TaskTable: React.FC<TaskTableProps> = ({ tasks, onEdit, onDelete })
         </thead>
         <tbody className="bg-white divide-y divide-gray-200">
           {tasks.map((task) => (
-            <tr key={task.id} className="hover:bg-gray-50">
+            <tr key={task._id} className="hover:bg-gray-50">
               <td className="px-6 py-4 whitespace-nowrap">
                 <div>
                   <div className="text-sm font-medium text-gray-900">{task.title}</div>
@@ -90,7 +90,7 @@ export const TaskTable: React.FC<TaskTableProps> = ({ tasks, onEdit, onDelete })
                 <Button
                   variant="danger"
                   size="sm"
-                  onClick={() => onDelete(task.id)}
+                  onClick={() => onDelete(task._id)}
                 >
                   Delete
                 </Button>
