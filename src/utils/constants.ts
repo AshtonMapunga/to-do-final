@@ -1,6 +1,6 @@
 import type { TaskPriority, TaskStatus } from "../types/task";
 
-export const API_BASE_URL = 'http://localhost:4071/task';
+export const API_BASE_URL = 'https://to-do-backend-2dsy.onrender.com/task';
 
 export const STATUS_OPTIONS: { value: TaskStatus | 'All'; label: string }[] = [
   { value: 'All', label: 'All Status' },
